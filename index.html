@@ -3229,6 +3229,1097 @@ turtle.done()
         </details>
         </details>
     </section>
+    <section>
+        <details class="year">
+            <summary>2026-2027</summary>
+            <details>
+                <summary>Artyom B</summary>
+                <img src="2026/artyom_b.png" alt="Artyom B's turtle drawing">
+                <pre>
+            <code>
+import turtle
+import time
+
+screen = turtle.Screen()
+screen.setup(800, 500)
+screen.bgcolor("lightblue")
+screen.tracer(0)
+
+bob = turtle.Turtle()
+bob.speed(0)
+bob.hideturtle()
+
+def rectangle(x, y, width, height, color):
+    bob.penup()
+    bob.goto(x, y)
+    bob.color(color)
+    bob.begin_fill()
+
+    for i in range(2):
+        bob.forward(width)
+        bob.left(90)
+        bob.forward(height)
+        bob.left(90)
+
+    bob.end_fill()
+
+def draw_road():
+    rectangle(-400, -150, 800, 100, "gray")
+
+def draw_pole():
+    rectangle(180, -50, 15, 200, "black")
+    rectangle(160, 150, 55, 12, "yellow")
+
+def draw_car(x):
+    bob.clear()
+
+    # Body
+    rectangle(x, -100, 110, 35, "red")
+
+    # Roof
+    rectangle(x + 25, -65, 60, 30, "darkred")
+
+    # Windows
+    rectangle(x + 32, -60, 22, 20, "lightblue")
+    rectangle(x + 58, -60, 22, 20, "lightblue")
+
+    # Wheels
+    for wheel in [x + 25, x + 85]:
+        bob.penup()
+        bob.goto(wheel, -105)
+        bob.color("black")
+        bob.begin_fill()
+        bob.circle(15)
+        bob.end_fill()
+
+# Scene
+draw_road()
+draw_pole()
+screen.update()
+v = "text"
+# Car driving
+for x in range(-300, 80, 5):
+    draw_road()
+    draw_pole()
+    draw_car(x)
+    screen.update()
+    time.sleep(0.03)
+
+# Crash
+bob.clear()
+draw_road()
+draw_pole()
+draw_car(80)
+
+bob.penup()
+bob.goto(100, 80)
+bob.color("red")
+bob.write("BOOOOM!!!", font=("Arial", 30, "bold"))
+
+screen.update()
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Artyom Y</summary>
+                <img src="2026/artyom_y.png" alt="Artyom Y's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+def candle(x, y, width, height):
+    sanya = turtle.Turtle()
+
+    sanya.penup()
+    sanya.setx(x)
+    sanya.sety(y)
+    sanya.pendown()
+
+    sanya.fillcolor('red')
+
+    sanya.begin_fill()
+
+    sanya.color('red')
+
+    sanya.forward(width)
+    sanya.left(90)
+    sanya.forward(height)
+    sanya.left(90)
+    sanya.forward(width)
+    sanya.left(90)
+    sanya.forward(height)
+    sanya.left(90)
+
+    sanya.end_fill()
+
+    sanya.penup()
+    sanya.forward(width/2)
+    sanya.lt(90)
+    sanya.forward(height)
+
+    sanya.pendown()
+
+    sanya.penup()
+
+    sanya.forward(10)
+
+    sanya.pendown()
+
+    sanya.fillcolor('yellow')
+
+    sanya.begin_fill()
+    sanya.color('yellow')
+
+    sanya.rt(45)
+    sanya.circle(20, extent = 90)
+    sanya.lt(90)
+    sanya.circle(20, extent = 90)
+    sanya.end_fill()
+
+    sanya.penup()
+    sanya.forward(300)
+
+    turtle.bgcolor('black')
+
+
+
+candle(30, 30, 20, 60)
+candle(-30, -30, 60, 20)
+
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Dmitry N</summary>
+                <img src="2026/dmitry_n.png" alt="Dmitry N's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+
+# 1. Создание окна
+screen = turtle.Screen()
+screen.setup(600, 600)
+screen.bgcolor("darkblue")
+screen.title("Simple Snowflake")
+
+
+
+
+# 2. Рисование одного луча
+def draw_branch(pen):
+    pen.forward(100)
+
+    pen.backward(40)
+    pen.left(45)
+    pen.forward(30)
+
+    pen.backward(30)
+    pen.right(90)
+    pen.forward(30)
+
+    pen.backward(30)
+    pen.left(45)
+    pen.backward(60)
+
+
+# 3. Рисование всей снежинки
+def draw_snowflake(x, y):
+    pen = turtle.Turtle()
+    pen.speed(0)
+    pen.color("cyan")
+    pen.pensize(3)
+    pen.hideturtle()
+    pen.penup()
+    pen.goto(x, y)
+    pen.down()
+    for i in range(6):
+        draw_branch(pen)
+        pen.right(60)
+
+
+# 4. Запуск
+draw_snowflake(50,60)
+draw_snowflake(-80,-80)
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Eden</summary>
+                <img src="2026/edenturtle.png" alt="Eden's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+screen = turtle.Screen()
+screen.bgcolor("lightgreen")
+
+house = turtle.Turtle()
+house.speed(5)
+house.pensize(3)
+
+def draw_house(color):
+
+    # House body
+    house.penup()
+    house.goto(-100, -100)
+    house.pendown()
+    house.fillcolor(color)
+    house.begin_fill()
+    for i in range(4):
+        house.forward(200)
+        house.left(90)
+    house.end_fill()
+
+    # Roof
+    house.fillcolor("red")
+    house.begin_fill()
+    house.goto(0, 150)
+    house.goto(100, 100)
+    house.end_fill()
+
+    # Door
+    house.penup()
+    house.goto(-25, -100)
+    house.pendown()
+    house.fillcolor("brown")
+    house.begin_fill()
+    for i in range(2):
+        house.forward(50)
+        house.left(90)
+        house.forward(80)
+        house.left(90)
+    house.end_fill()
+
+    # Window
+    house.penup()
+    house.goto(40, 20)
+    house.pendown()
+    house.fillcolor("yellow")
+    house.begin_fill()
+    for i in range(4):
+        house.forward(35)
+        house.left(90)
+    house.end_fill()
+
+draw_house("purple")
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Irakly</summary>
+                <img src="2026/irakly.png" alt="Irakly's turtle drawing">
+                <pre>
+            <code>
+import turtle
+import random
+
+# Setup
+screen = turtle.Screen()
+screen.setup(900, 650)
+screen.bgcolor("#07152E")
+screen.title("Starry Night")
+
+t = turtle.Turtle()
+t.speed(0)
+t.hideturtle()
+
+# Function 1: draw a star
+def draw_star(x, y, size):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+    t.color("#FFF4A3")
+    t.begin_fill()
+
+    for i in range(5):
+        t.forward(size)
+        t.right(144)
+
+    t.end_fill()
+
+
+# Function 2: draw the moon
+def draw_moon(x, y, size):
+    t.penup()
+    t.goto(x, y - size)
+    t.pendown()
+
+    t.color("#FFEFA6")
+    t.begin_fill()
+    t.circle(size)
+    t.end_fill()
+
+    # Moon shadow
+    t.color("#07152E")
+    t.penup()
+    t.goto(x + size * 0.35, y - size * 0.8)
+    t.pendown()
+    t.begin_fill()
+    t.circle(size * 0.85)
+    t.end_fill()
+
+
+# Moon
+draw_moon(300, 200, 70)
+
+# Stars
+stars = [
+    (-350, 250, 15),
+    (-250, 180, 10),
+    (-150, 280, 12),
+    (-50, 210, 8),
+    (50, 300, 14),
+    (150, 230, 9),
+    (220, 320, 12),
+    (400, 270, 10),
+    (-400, 120, 8),
+    (-300, 80, 12),
+    (-100, 100, 9),
+    (100, 130, 11),
+    (450, 120, 8),
+]
+
+for x, y, size in stars:
+    draw_star(x, y, size)
+
+# Small stars
+random.seed(10)
+
+for i in range(50):
+    x = random.randint(-430, 430)
+    y = random.randint(40, 310)
+
+    t.penup()
+    t.goto(x, y)
+    t.dot(random.choice([2, 3, 4]), "#FFFFFF")
+
+# Ground / hills
+t.color("#0B1020")
+t.penup()
+t.goto(-450, -250)
+t.pendown()
+
+t.begin_fill()
+t.goto(-450, -325)
+t.goto(450, -325)
+t.goto(450, -220)
+t.goto(350, -180)
+t.goto(250, -230)
+t.goto(150, -170)
+t.goto(50, -230)
+t.goto(-50, -180)
+t.goto(-160, -240)
+t.goto(-270, -190)
+t.goto(-350, -240)
+t.goto(-450, -200)
+t.goto(-450, -250)
+t.end_fill()
+
+screen.update()
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Ivan</summary>
+                <img src="2026/ivan.png" alt="Ivan's turtle drawing">
+                <pre>
+            <code>
+import turtle
+import random
+
+screen = turtle.Screen()
+screen.setup(800, 600)
+screen.bgcolor("midnight blue")
+screen.title("Happy New Year!")
+
+t = turtle.Turtle()
+t.speed(0)
+t.hideturtle()
+
+
+
+# Draw a tree
+def tree():
+    t.penup()
+    t.goto(0, -200)
+    t.color("brown")
+    t.pendown()
+    t.begin_fill()
+    for i in range(2):
+        t.forward(40)
+        t.left(90)
+        t.forward(60)
+        t.left(90)
+    t.end_fill()
+
+    for y in [-150, -80, -10]:
+        t.penup()
+        t.goto(-100, y)
+        t.color("forest green")
+        t.begin_fill()
+        t.pendown()
+        for i in range(3):
+            t.forward(200)
+            t.left(120)
+        t.end_fill()
+
+# Draw a star
+def star():
+    t.penup()
+    t.goto(-20, 70)
+    t.color("gold")
+    t.begin_fill()
+    t.pendown()
+    for i in range(5):
+        t.forward(40)
+        t.right(144)
+    t.end_fill()
+
+# Draw snow
+def snow():
+    t.color("white")
+    for i in range(40):
+        x = random.randint(-380, 380)
+        y = random.randint(-280, 280)
+        t.penup()
+        t.goto(x, y)
+        t.dot(5)
+
+tree()
+star()
+snow()
+# Greeting
+t.penup()
+t.goto(0, 220)
+t.color("gold")
+t.write("HAPPY NEW YEAR!", align="center",
+        font=("Arial", 25, "bold"))
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Konstantin</summary>
+                <img src="2026/konstantin.png" alt="Konstantin's turtle drawing">
+                <pre>
+            <code>
+import random
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+turtle.bgcolor("#0f172a")  # Темно-синий ночной фон
+
+
+
+# Функция рисования треугольника
+def triangle(x, y, size, color):
+    t.penup()
+    t.goto(x, y)
+    t.color(color)
+    t.begin_fill()
+    t.pendown()
+
+    for i in range(3):
+        t.forward(size)
+        t.left(120)
+
+    t.end_fill()
+
+
+# Функция рисования круга (для шариков и снежинок)
+def circle(x, y, radius, color):
+    t.penup()
+    t.goto(x, y)
+    t.color(color)
+    t.begin_fill()
+    t.pendown()
+    t.circle(radius)
+    t.end_fill()
+
+
+# Функция рисования звездочки на макушке
+def star(x, y, size, color):
+    t.penup()
+    t.goto(x, y)
+    t.color(color)
+    t.begin_fill()
+    t.pendown()
+    for i in range(5):
+        t.forward(size)
+        t.right(144)
+    t.end_fill()
+
+
+# Рисуем елочку
+def tree():
+    # Ветви елки
+    triangle(-90, -100, 180, "#16a34a")
+    triangle(-75, -15, 150, "#22c55e")
+    triangle(-60, 60, 120, "#4ade80")
+
+    # Ствол дерева
+    t.penup()
+    t.goto(-15, -150)
+    t.color("#78350f")
+    t.begin_fill()
+    t.pendown()
+    for i in range(2):
+        t.forward(30)
+        t.left(90)
+        t.forward(50)
+        t.left(90)
+    t.end_fill()
+
+    # Звезда
+    star(-8, 140, 18, "#facc15")
+
+    # Новогодние шарики
+    colors = ["#ef4444", "#38bdf8", "#facc15", "#ffffff"]
+    for i in range(12):
+        x = random.randint(-55, 55)
+        y = random.randint(-70, 110)
+        circle(x, y, 4, random.choice(colors))
+
+
+# Рисуем снег и сугробы
+def snow():
+    # Земля / сугроб внизу
+    t.penup()
+    t.goto(-350, -220)
+    t.color("#f1f5f9")
+    t.begin_fill()
+    t.pendown()
+    t.forward(700)
+    t.right(90)
+    t.forward(80)
+    t.right(90)
+    t.forward(700)
+    t.right(90)
+    t.forward(80)
+    t.right(90)
+    t.end_fill()
+
+    # Падающие снежинки
+    for i in range(40):
+        x = random.randint(-320, 320)
+        y = random.randint(-120, 240)
+        circle(x, y, random.randint(2, 4), "#ffffff")
+
+
+# Главная функция
+def main():
+    snow()
+    tree()
+
+    # Текст поздравления
+    t.penup()
+    t.goto(0, 230)
+    t.color("#f8fafc")
+    t.write(
+        "Happy New Year!",
+        align="center",
+        font=("Arial", 22, "bold"),
+    )
+
+
+main()
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Lazare</summary>
+                <img src="2026/lazare.png" alt="Lazare's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+# Setup screen and window
+screen = turtle.Screen()
+screen.bgcolor("#0B132B")  # Dark winter night background
+screen.title("Christmas Art Project - Python Turtle")
+
+# Initialize turtle
+t = turtle.Turtle()
+t.speed(0)  # Fastest drawing speed
+t.hideturtle()
+
+# Custom function to draw rectangles (for trunk and presents)
+def draw_rectangle(x, y, width, height, color):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.color(color)
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.left(90)
+        t.forward(height)
+        t.left(90)
+    t.end_fill()
+
+# Custom function to draw triangles (for tree tiers)
+def draw_triangle(x, y, base, height, color):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.color(color)
+    t.begin_fill()
+    t.goto(x + base / 2, y + height)
+    t.goto(x + base, y)
+    t.goto(x, y)
+    t.end_fill()
+
+# Custom function to draw a 5-pointed star
+def draw_star(x, y, size, color):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.color(color)
+    t.begin_fill()
+    for _ in range(5):
+        t.forward(size)
+        t.right(144)
+    t.end_fill()
+
+# Custom function to draw circular ornaments
+def draw_circle(x, y, radius, color):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.color(color)
+    t.begin_fill()
+    t.circle(radius)
+    t.end_fill()
+
+# --- DRAWING THE SCENE ---
+
+# 1. Draw Tree Trunk
+draw_rectangle(-15, -180, 30, 50, "#8B4513")
+
+# 2. Draw Tree Layers (bottom to top)
+draw_triangle(-100, -130, 200, 70, "#1B4D3E")
+draw_triangle(-80, -60, 160, 70, "#225E4B")
+draw_triangle(-60, 10, 120, 70, "#2D705C")
+
+# 3. Draw Golden Star on Top
+draw_star(-18, 95, 36, "#FFD700")
+
+# 4. Draw Ornaments (x, y, radius, color)
+ornaments = [
+    (-25, -90, 7, "#FF3333"), 
+    (20, -100, 7, "#FFD700"),
+    (-40, -20, 7, "#3399FF"), 
+    (30, -15, 7, "#FF3333"),
+    (-15, 30, 7, "#FFD700"), 
+    (15, 25, 7, "#33FF66")
+]
+for x, y, r, c in ornaments:
+    draw_circle(x, y, r, c)
+
+# 5. Draw Presents under the Tree
+draw_rectangle(-55, -180, 35, 35, "#CC0000")  # Red present
+draw_rectangle(20, -180, 45, 30, "#3366CC")   # Blue present
+
+# # Keep window open until clicked
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Mahmud</summary>
+                <img src="2026/mahmud.png" alt="Mahmud's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+
+def draw_tree(t, length, depth):
+    if depth == 0:
+        t.dot(8, "forestgreen")
+        return
+
+    t.pensize(max(1, depth))
+    t.pencolor("saddlebrown" if depth &gt; 2 else "olivedrab")
+
+    t.forward(length)
+    t.left(25)
+    draw_tree(t, length * 0.72, depth - 1)
+
+    t.right(50)
+    draw_tree(t, length * 0.72, depth - 1)
+
+    t.left(25)
+    t.backward(length)
+
+
+screen = turtle.Screen()
+screen.bgcolor("skyblue")
+
+pen = turtle.Turtle()
+pen.speed(0)
+pen.left(90)
+pen.penup()
+pen.goto(0, -200)
+pen.pendown()
+
+draw_tree(pen, 100, 5)
+
+screen.exitonclick()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Mark</summary>
+                <img src="2026/mark.png" alt="Mark's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+# Colors
+left_color = "yellow"
+right_color = "blue"
+figure_color = "white"
+
+# Screen settings
+screen = turtle.Screen()
+screen.setup(600, 400)
+screen.bgcolor(left_color)
+screen.title("CS2 - Title Screen 2")
+
+# Create turtle
+t = turtle.Turtle()
+t.speed(0)
+t.hideturtle()
+
+
+# Function to draw a rectangle
+def draw_rectangle(x, y, width, height, color):
+    t.penup()
+    t.goto(x, y)
+    t.color(color)
+    t.pendown()
+    t.begin_fill()
+
+    for i in range(2):
+        t.forward(width)
+        t.left(90)
+        t.forward(height)
+        t.left(90)
+
+    t.end_fill()
+
+
+# Function to draw a small player
+def draw_player():
+    t.color(figure_color)
+
+    # Head
+    t.penup()
+    t.goto(-10, 30)
+    t.pendown()
+    t.begin_fill()
+    t.circle(15)
+    t.end_fill()
+
+    # Body
+    draw_rectangle(-20, -30, 40, 60, figure_color)
+
+    # Legs
+    draw_rectangle(-20, -80, 15, 50, figure_color)
+    draw_rectangle(5, -80, 15, 50, figure_color)
+
+    # Arms
+    draw_rectangle(-45, 0, 25, 10, figure_color)
+    draw_rectangle(20, 0, 25, 10, figure_color)
+
+
+# Draw the background
+draw_rectangle(0, -200, 300, 400, right_color)
+
+# Draw the player
+draw_player()
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Mohana</summary>
+                <img src="2026/mohana.png" alt="Mohana's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+screen = turtle.Screen()
+screen.bgcolor("midnightblue")
+
+t = turtle.Turtle()
+t.speed(3)
+
+
+# Function 1: Brown tree trunk
+def draw_trunk():
+    t.penup()
+    t.goto(-15, -75)
+    t.pendown()
+    t.color("saddlebrown")
+    t.begin_fill()
+
+    for i in range(2):
+        t.forward(40)
+        t.right(90)
+        t.forward(50)
+        t.right(90)
+
+    t.end_fill()
+
+
+# Function 2: Green triangle
+def draw_triangle(x, y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.color("forestgreen")
+    t.begin_fill()
+
+    for i in range(3):
+        t.forward(200)
+        t.left(120)
+
+    t.end_fill()
+
+
+# Function 3: Yellow star
+def draw_star():
+    t.penup()
+    t.goto(-15, 200)
+    t.pendown()
+    t.color("gold")
+    t.begin_fill()
+
+    for i in range(5):
+        t.forward(30)
+        t.right(144)
+
+    t.end_fill()
+
+
+# Function 4: Christmas greeting
+def write_greeting():
+    t.penup()
+    t.goto(0, -180)
+    t.pendown()
+    t.color("white")
+    t.write("Merry Christmas!", align="center",
+            font=("Arial", 16, "bold"))
+    t.penup()
+
+
+# DECOMPOSITION
+draw_trunk()
+
+draw_triangle(-100, -70)
+draw_triangle(-100, 20)
+
+draw_star()
+write_greeting()
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Natalya</summary>
+                <img src="2026/natalya.png" alt="Natalya's turtle drawing">
+                <pre>
+            <code>
+import turtle
+t=turtle.Turtle(); t.speed(0); t.pensize(3)
+def limb(x,y,l):
+    t.penup(); t.goto(x,y); t.pendown(); t.goto(x+l[0],y+l[1])
+limb(-100,-100,(0,250)); limb(-100,150,(150,0)); limb(50,150,(0,-50))
+t.penup(); t.goto(45,50); t.pendown(); t.circle(25)
+limb1=limb(50,50,(0,-100))
+limb2=limb(50,20,(-35,-30))
+limb3=limb(50,20,(35,-30))
+limb4=limb(50,-50,(-30,-40))
+limb5=limb(50,-50,(30,-40))
+t.hideturtle(); turtle.done()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Taym</summary>
+                <img src="2026/taym.png" alt="Taym's turtle drawing">
+                <pre>
+            <code>
+import turtle
+
+# Set up the screen
+screen = turtle.Screen()
+screen.bgcolor("darkslategray")
+screen.title("Turtle Christmas Tree")
+
+pen = turtle.Turtle()
+pen.speed(0)
+pen.hideturtle()
+
+
+def draw_rectangle(width, height, color):
+  pen.fillcolor(color)
+  pen.begin_fill()
+  for _ in range(2):
+    pen.forward(width)
+    pen.left(90)
+    pen.forward(height)
+    pen.left(90)
+  pen.end_fill()
+
+
+def draw_triangle(base, color):
+  pen.fillcolor(color)
+  pen.begin_fill()
+  for _ in range(3):
+    pen.forward(base)
+    pen.left(120)
+  pen.end_fill()
+
+
+def draw_circle(x, y, radius, color):
+  pen.penup()
+  pen.goto(x, y - radius)
+  pen.pendown()
+  pen.fillcolor(color)
+  pen.begin_fill()
+  pen.circle(radius)
+  pen.end_fill()
+
+
+def draw_star(x, y, size, color):
+  pen.penup()
+  pen.goto(x, y)
+  pen.pendown()
+  pen.fillcolor(color)
+  pen.begin_fill()
+  for _ in range(5):
+    pen.forward(size)
+    pen.right(144)
+  pen.end_fill()
+
+
+# Draw trunk
+pen.penup()
+pen.goto(-25, -200)
+pen.pendown()
+draw_rectangle(50, 70, "chocolate")
+
+# Draw overlapping green tiers (bottom to top)
+tiers = [
+    (-140, -130, 280, "darkgreen"),
+    (-110, -50, 220, "teal"),
+    (-80, 25, 160, "cadetblue"),
+    (-50, 90, 100, "palegreen"),
+]
+
+for start_x, start_y, width, color in tiers:
+  pen.penup()
+  pen.goto(start_x, start_y)
+  pen.pendown()
+  draw_triangle(width, color)
+
+# Draw ornaments
+ornaments = [
+    (-70, -110, 9, "magenta"),
+    (15, -95, 9, "coral"),
+    (75, -115, 9, "cyan"),
+    (-45, -30, 8, "orchid"),
+    (35, -20, 8, "plum"),
+    (-20, 40, 7, "aquamarine"),
+    (25, 50, 7, "salmon"),
+]
+
+for ox, oy, r, col in ornaments:
+  draw_circle(ox, oy, r, col)
+
+# Draw star on top
+draw_star(-18, 180, 36, "peachpuff")
+
+# Keep window open until clicked
+screen.exitonclick()
+            </code>
+                </pre>
+            </details>
+            <details>
+                <summary>Tiam</summary>
+                <img src="2026/tiam.png" alt="Tiam's turtle drawing">
+                <pre>
+            <code>
+import time
+import turtle
+
+
+def tiam_envelope(width=200, height=150):
+  t = turtle.Turtle()
+  t.speed(3)
+
+  t.fillcolor("red")
+  t.pencolor("darkred")
+  t.pensize(2)
+
+  t.begin_fill()
+  for _ in range(2):
+    t.forward(width)
+    t.left(90)
+    t.forward(height)
+    t.left(90)
+  t.end_fill()
+
+  t.penup()
+  t.goto(0, height)
+  t.pendown()
+
+  t.fillcolor("orange")
+  t.begin_fill()
+  t.goto(width / 2, height * 0.4)
+  t.goto(width, height)
+  t.goto(0, height)
+  t.end_fill()
+
+  t.penup()
+  t.goto(0, 0)
+  t.pendown()
+  t.goto(width * 0.38, height * 0.52)
+
+  t.penup()
+  t.goto(width, 0)
+  t.pendown()
+  t.goto(width * 0.62, height * 0.52)
+
+  t.hideturtle()
+  time.sleep(300)
+
+
+tiam_envelope()
+
+turtle.done()
+            </code>
+                </pre>
+            </details>
+        </details>
+    </section>
     </main>
     <footer>
         <a href="https://blog.glyphdrawing.club/font-with-built-in-syntax-highlighting/">Code highlighting width
